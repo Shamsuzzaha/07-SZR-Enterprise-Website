@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="jsdemo.css">
+    <script src="jsdemo.js"></script>
+</head>
+
+
+
+
+<body>
+    <h2>Real time</h2>
+
+    <button id="rt" type="button"
+    onclick="document.getElementById('rt').innerHTML = Date();
+    document.getElementById('rt').style.cssText = 'font-size: 20px; color: white; background-color: green; padding: 10px; height: 50%; width: 50%;'">
+    Click here to show
+</button>
+
+
+
+
+<h1>change HTML code by using java script</h1>
+<p id="ch">HTML</p>
+
+<button type="button" onclick='document.getElementById("ch").innerHTML="Javascript";
+document.getElementById("ch").style.fontSize = "20px"'>
+    Click here to change
+</button>
+
+
+
+
+<h1>Save your energy</h1>
+
+<button onclick='document.getElementById("bulb").src="lighton.jpg"'>
+Turn On
+</button>
+
+<button onclick='document.getElementById("bulb").src="lightoff.jpg"'>
+    Turn Off
+</button>
+<br>
+<img id="bulb" src="lighton.jpg" width="300px" alt="Image of light">
+
+
+
+
+<h1>Flashlight</h1>
+
+<img id="flashImage" src="lightoff.jpg" alt="Light">
+
+<button class="center" onclick="startFlashing()">Start Flashing</button>
+<button class="center" onclick="stopFlashing()">Stop Flashing</button>
+
+<script>
+    let intervalId;
+    
+    function startFlashing() {
+        const flashImage = document.getElementById("flashImage");
+        intervalId = setInterval(function() {
+            if (flashImage.src.endsWith('b%20light%20off.jpg') || flashImage.src.endsWith('lightoff.jpg')) {
+                flashImage.src = 'lighton.jpg';
+            } else {
+                flashImage.src = 'lightoff.jpg';
+            }
+        }, 500); // Change image every 500ms
+    }
+
+    function stopFlashing() {
+        clearInterval(intervalId); // Stop changing images
+    }
+</script>
+
+
+
+
+
+
+
+
+<h1>various script style</h1>
+<p>
+    <h3>Inner HTML Head script</h3>
+    <pre>
+        <code>
+        &lt;head&gt;
+        &lt;script&gt;
+        function myFunction() {
+          document.getElementById("demo").innerHTML = "Paragraph changed.";
+        }
+        &lt;/script&gt;
+        &lt;/head&gt;
+        &lt;body&gt;
+        &lt;h2&gt;Demo JavaScript in Head&lt;/h2&gt;
+        
+        &lt;p id="demo"&gt;A Paragraph&lt;/p&gt;
+        &lt;button type="button" onclick="myFunction()"&gt;Try it&lt;/button&gt;
+        
+        &lt;/body&gt;
+        </code>
+        </pre>
+
+        <h3>Inner HTML Body script</h3>
+        <pre>
+            <code>
+            &lt;body&gt;
+            
+            &lt;h2&gt;Demo JavaScript in Body&lt;/h2&gt;
+            
+            &lt;p id="demo"&gt;A Paragraph&lt;/p&gt;
+            
+            &lt;button type="button" onclick="myFunction()"&gt;Try it&lt;/button&gt;
+            
+            &lt;script&gt;
+            function myFunction() {
+              document.getElementById("demo").innerHTML = "Paragraph changed.";
+            }
+            &lt;/script&gt;
+            
+            &lt;/body&gt;
+            </code>
+            </pre>
+
+            <h3>External java script</h3>
+            <pre>
+                <code>
+                &lt;script src="myScript1.js"&gt;&lt;/script&gt;
+                &lt;script src="myScript2.js"&gt;&lt;/script&gt;
+                </code>
+                </pre>
+                
+</p>
+
+
+
+<H1>Mathematics</H1>
+<table id="sumtab">
+    <tr class="red">
+        <td>5</td>
+    </tr>
+    <tr class="red">
+        <td id="bor_bt">(+) 6</td>
+    </tr>
+    <tr class="green">
+        <td id="sum">?</td>
+    </tr>
+</table>
+<br>
+<button onclick="sumfun()">Sum</button>
+
+
+   
+
+ <h1>Variable </h1>
+ <p> let x and y and z are three variables, <br> where x = 6 and y = 7 and z = x + y.
+<br>
+so, z = <span id="zcal">?</span></p>
+<button onclick="zcal()">Solution</button>
+
+
+
+
+
+<!-- lodo game -->
+<h1>Game: Lodo</h1>
+<button id="rolling" onclick="fontSize()">
+        Click for rolling...
+   
+</button>
+
+
+
+
+<H1>Check for Leap year</H1>
+<label for="year">Input Year:</label>
+<input type="number" name="year" id="year" placeholder="e.g. 2024">
+<button onclick="checkLeap()">Test</button>
+<p id="result"></p>
+
+
+
+
+<H1>Count Vowels in your given word or sentence</H1>
+<label for="vowels">Please Type:</label><br>
+ <!-- <input type="text" id="vowels"> -->
+ <textarea name="vowels" id="vowels"></textarea><br>
+<button onclick="countVowels()">Count Vowels</button><br>
+<p id="countresult"></p>
+
+
+
+
+<!-- print page -->
+<button class="center" onclick="window.print()">Print</button>
+</body>
+</html>
